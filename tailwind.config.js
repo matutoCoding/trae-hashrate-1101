@@ -1,0 +1,106 @@
+/** @type {import('tailwindcss').Config} */
+
+export default {
+  darkMode: "class",
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    container: {
+      center: true,
+    },
+    extend: {
+      colors: {
+        primary: {
+          50: '#FFF5EF',
+          100: '#FFE7D8',
+          200: '#FFC9A8',
+          300: '#FFA672',
+          400: '#FF8849',
+          500: '#FF6B35',
+          600: '#E8541F',
+          700: '#C04015',
+          800: '#993210',
+          900: '#75260B',
+        },
+        food: {
+          50: '#EFF6EE',
+          100: '#D7E8D2',
+          200: '#A9CFA0',
+          300: '#74B169',
+          400: '#4C9041',
+          500: '#2D5A27',
+          600: '#1F441E',
+          700: '#153316',
+          800: '#0D2510',
+          900: '#07180B',
+        },
+        amber2: {
+          50: '#FFF8E1',
+          100: '#FFEFA8',
+          200: '#FFE070',
+          300: '#FFD13F',
+          400: '#FFC93C',
+          500: '#F5B800',
+          600: '#D99A00',
+          700: '#B37B00',
+        },
+        danger2: {
+          50: '#FDECEE',
+          100: '#F9CFD4',
+          200: '#F299A4',
+          300: '#EB6978',
+          400: '#E63946',
+          500: '#C9182B',
+          600: '#A81223',
+          700: '#850D1B',
+        },
+        success2: {
+          50: '#E8F6F2',
+          100: '#BCE7D9',
+          200: '#7FD0B5',
+          300: '#4CB796',
+          400: '#2A9D8F',
+          500: '#1A7D72',
+          600: '#126359',
+          700: '#0C4B43',
+        },
+        neutral2: {
+          50: '#FAFAF9',
+          100: '#F3F4F0',
+          200: '#E5E7E1',
+          300: '#CFCFCF',
+          400: '#9CA3A0',
+          500: '#6B7280',
+          600: '#4B5563',
+          700: '#374151',
+          800: '#1F2937',
+          900: '#111827',
+        },
+      },
+      fontFamily: {
+        sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        display: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+      },
+      animation: {
+        'pulse-slow': 'pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'bounce-slow': 'bounce 2s infinite',
+        'glow': 'glow 2s ease-in-out infinite alternate',
+      },
+      keyframes: {
+        glow: {
+          '0%': { boxShadow: '0 0 20px rgba(255, 107, 53, 0.3)' },
+          '100%': { boxShadow: '0 0 40px rgba(255, 107, 53, 0.6)' },
+        },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        modalIn: {
+          '0%': { opacity: '0', transform: 'scale(0.95)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
