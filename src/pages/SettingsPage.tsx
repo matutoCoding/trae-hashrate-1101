@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Settings, Megaphone, AlertTriangle, Percent, RotateCcw,
   Download, Database, Building2, Phone, MapPin, Mail,
@@ -21,6 +21,8 @@ export default function SettingsPage() {
 
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetDone, setResetDone] = useState(false);
+
+  useEffect(() => { initData(); }, [initData]);
 
   const impactPreview = useMemo(() => {
     const previewRates = [0.1, 0.12, 0.15, 0.18, 0.2, 0.25];

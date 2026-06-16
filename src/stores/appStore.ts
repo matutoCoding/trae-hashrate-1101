@@ -35,6 +35,7 @@ interface AppState {
   markSettled: (settlementId: string, receiptUrl?: string) => void;
   updateAdjustment: (settlementId: string, amount: number) => void;
   setDisputed: (settlementId: string) => void;
+  setPending: (settlementId: string) => void;
 
   updateConfig: (cfg: Partial<SystemConfig>) => void;
   getStallCommissionRate: (stallId: string) => number;
@@ -315,6 +316,14 @@ export const useAppStore = create<AppState>()(
         set(s => ({
           settlements: s.settlements.map(se =>
             se.id === settlementId ? { ...se, status: 'disputed' } : se
+          ),
+        }));
+      },
+
+      setPending: (settlementId) => {
+        set(s => ({
+          settlements: s.settlements.map(se =>
+            se.id === settlementId ? { ...se, status: 'pending', settledAt: null } : se
           ),
         }));
       },

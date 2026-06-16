@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   FileText, Download, Calendar, CheckCircle, AlertTriangle,
   Clock, Store, Plus, Minus, Eye, RefreshCw,
@@ -19,10 +19,18 @@ export default function SettlePage() {
   const markSettled = useAppStore(s => s.markSettled);
   const updateAdjustment = useAppStore(s => s.updateAdjustment);
   const setDisputed = useAppStore(s => s.setDisputed);
+  const setPending = useAppStore(s => s.setPending);
 
   const [selectedMonth, setSelectedMonth] = useState(getCurrentMonthStr());
-  const [detailModal, setDetailModal] = useState<Settlement | null>(null);
+  const [detailId, setDetailId] = useState<string | null>(null);
   const [adjustmentInputs, setAdjustmentInputs] = useState<Record<string, string>>({});
+
+  useEffect(() => { initData(); }, [initData]);
+
+  const detailModal = useMemo(() => {
+    if (!detailId) return null;
+    return settlements.find(s => s.id === detailId) || null;
+  }, [detailId, settlements]);
 
   const monthOptions = useMemo(() => {
     const result: string[] = [];
@@ -372,7 +380,7 @@ export default function SettlePage() {
                       <td>
                         <div className="flex items-center gap-2">
                           <button
-                            onClick={() => setDetailModal(s)}
+                            onClick={() => setDetailId(s.id)}
                             className="btn-outline text-sm py-1.5 px-3 flex items-center gap-1"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -398,7 +406,7 @@ export default function SettlePage() {
                           )}
                           {s.status === 'disputed' && (
                             <button
-                              onClick={() => updateAdjustment(s.id, s.adjustments)}
+                              onClick={() => setPending(s.id)}
                               className="btn-outline text-sm py-1.5 px-3 flex items-center gap-1"
                             >
                               <RefreshCw className="w-3.5 h-3.5" />
@@ -450,25 +458,31 @@ export default function SettlePage() {
       </div>
 
       <Modal
-        isOpen={!!detailModal}
-        onClose={() => setDetailModal(null)}
+        isOpen={detailModal !== null}
+        onClose={() => setDetailId(null)}
         title={detailModal ? `${detailModal.stallName} - ${monthLabel}结算详情` : ''}
         className="max-w-3xl"
         footer={
           detailModal ? (
             <>
-              <button onClick={() => setDetailModal(null)} className="btn-ghost">关闭</button>
+              <button onClick={() => setDetailId(null)} className="btn-ghost">关闭</button>
               {detailModal.status === 'pending' && (
                 <>
-                  <button onClick={() => { setDisputed(detailModal.id); setDetailModal(null); }} className="btn-danger flex items-center gap-2">
+                  <button onClick={() => setDisputed(detailModal.id)} className="btn-danger flex items-center gap-2">
                     <XCircle className="w-4 h-4" />
                     标记异议
                   </button>
-                  <button onClick={() => { markSettled(detailModal.id); setDetailModal(null); }} className="btn-success flex items-center gap-2">
+                  <button onClick={() => markSettled(detailModal.id)} className="btn-success flex items-center gap-2">
                     <CheckCircle className="w-4 h-4" />
                     确认结算
                   </button>
                 </>
+              )}
+              {detailModal.status === 'disputed' && (
+                <button onClick={() => setPending(detailModal.id)} className="btn-primary flex items-center gap-2">
+                  <RefreshCw className="w-4 h-4" />
+                  重新待结
+                </button>
               )}
             </>
           ) : null

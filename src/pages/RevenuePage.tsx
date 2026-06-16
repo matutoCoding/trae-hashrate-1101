@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   TrendingUp, DollarSign, Percent, Wallet, BarChart3,
   Calendar, Store, ArrowUpRight, PiggyBank, Coins,
@@ -14,6 +14,8 @@ export default function RevenuePage() {
   const allOrders = useAppStore(s => s.orders);
   const allStalls = useAppStore(s => s.stalls);
 
+  useEffect(() => { initData(); }, [initData]);
+
   const revenue = useMemo(() => {
     const now = Date.now();
     const ms =
@@ -22,7 +24,7 @@ export default function RevenuePage() {
       30 * 24 * 60 * 60 * 1000;
 
     const cutoff = now - ms;
-    const periodOrders = allOrders.filter(o => o.paidAt >= cutoff && o.status === 'completed');
+    const periodOrders = allOrders.filter(o => o.paidAt >= cutoff && o.status !== 'refunded');
 
     const byStall = allStalls.map(stall => {
       const so = periodOrders.filter(o => o.stallId === stall.id);
@@ -64,7 +66,7 @@ export default function RevenuePage() {
       const dayEnd = dayStart + 24 * 60 * 60 * 1000;
 
       const dayOrders = allOrders.filter(o =>
-        o.paidAt >= dayStart && o.paidAt < dayEnd && o.status === 'completed'
+        o.paidAt >= dayStart && o.paidAt < dayEnd && o.status !== 'refunded'
       );
 
       result.push({

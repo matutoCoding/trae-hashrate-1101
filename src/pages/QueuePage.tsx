@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '@/stores/appStore';
 import {
-  formatMoney, formatTicketNumber, formatTime, formatDuration, formatDateTime,
+  formatMoney, formatTicketNumber, formatTime, formatDuration, formatDateTime, isSameDay,
 } from '@/utils/format';
 import {
   STATUS_LABELS, STATUS_COLORS, PAY_METHOD_LABELS, type OrderItem, type PayMethod,
@@ -129,8 +129,14 @@ export default function QueuePage() {
 
   const statWait = waitingList.length;
   const statCalled = useMemo(() => tickets.filter(t => t.status === 'calling').length, [tickets]);
-  const statTaken = useMemo(() => tickets.filter(t => t.status === 'taken').length, [tickets]);
-  const statSkip = useMemo(() => tickets.filter(t => t.status === 'skipped' || t.status === 'voided').length, [tickets]);
+  const statTaken = useMemo(() =>
+    tickets.filter(t => t.status === 'taken' && isSameDay(t.createdAt, now)).length,
+    [tickets, now]
+  );
+  const statSkip = useMemo(() =>
+    tickets.filter(t => (t.status === 'skipped' || t.status === 'voided') && isSameDay(t.createdAt, now)).length,
+    [tickets, now]
+  );
 
   return (
     <div className="space-y-6">

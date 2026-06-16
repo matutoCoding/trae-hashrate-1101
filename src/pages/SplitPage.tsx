@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   PieChart, DollarSign, Percent, ShoppingBag, CreditCard,
   Calendar, Store, ChevronDown, ChevronRight, Filter,
@@ -21,6 +21,8 @@ export default function SplitPage() {
   const [expandedStalls, setExpandedStalls] = useState<Set<string>>(new Set());
   const [searchTerm, setSearchTerm] = useState('');
 
+  useEffect(() => { initData(); }, [initData]);
+
   const filteredOrders = useMemo(() => {
     const now = Date.now();
     const cutoff = {
@@ -31,6 +33,7 @@ export default function SplitPage() {
     }[dateRange];
 
     return orders.filter(o => {
+      if (o.status === 'refunded') return false;
       if (o.paidAt < cutoff) return false;
       if (stallFilter !== 'all' && o.stallId !== stallFilter) return false;
       if (payMethodFilter !== 'all' && o.payMethod !== payMethodFilter) return false;

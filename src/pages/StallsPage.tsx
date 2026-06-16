@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Store, Plus, Edit2, Trash2, ToggleLeft, ToggleRight,
   Search, DollarSign, Users, Percent, CreditCard,
@@ -55,6 +55,8 @@ export default function StallsPage() {
     bankAccount: '',
     status: 'active' as StallStatus,
   });
+
+  useEffect(() => { initData(); }, [initData]);
 
   const filteredStalls = useMemo(() => {
     if (!searchTerm) return stalls;

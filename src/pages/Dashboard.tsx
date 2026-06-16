@@ -45,8 +45,11 @@ export default function Dashboard() {
   }, [tickets]);
 
   const skippedCount = useMemo(() => {
-    return tickets.filter(t => t.status === 'skipped' || (t.status === 'voided' && t.skipCount >= 3)).length;
-  }, [tickets]);
+    return tickets.filter(t =>
+      (t.status === 'skipped' || t.status === 'voided') &&
+      isSameDay(t.createdAt, now)
+    ).length;
+  }, [tickets, now]);
 
   const recentTickets = useMemo(() => {
     return tickets
